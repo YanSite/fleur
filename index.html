@@ -8,10 +8,10 @@
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:url" content="https://yansite.github.io/fleur/">
+<meta property="og:url" content="https://fleur.pokaz.site/">
 <meta property="og:title" content="Флаувер — Концепт сайта авторской флористики">
 <meta property="og:description" content="Концепт сайта авторской флористики. Работы показаны как в экспозиции. Сделала команда «Есть что показать».">
-<meta property="og:image" content="https://yansite.github.io/fleur/og.jpg">
+<meta property="og:image" content="https://fleur.pokaz.site/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -59,12 +59,227 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 #cover b{position:absolute;left:20px;top:12px;line-height:44px;font-size:20px;font-weight:600;letter-spacing:-.01em}
 @media (min-width:900px) and (min-aspect-ratio:19/20){#cover b{left:48px;top:24px;font-size:22px}}
 @media (prefers-reduced-motion:reduce){#cover{transition:none}}
-concept-card{--cc-font:'Onest',sans-serif;--cc-top:12px;--cc-left:112px}
+concept-card{--cc-font:'Onest',sans-serif;--cc-top:12px;--cc-left:116px}
+@media (max-width:339px){concept-card{--cc-info:none}}
 @media (min-width:900px) and (min-aspect-ratio:19/20){concept-card{--cc-top:24px;--cc-left:168px}}
-@media (max-height:519px) and (min-aspect-ratio:4/3){concept-card{--cc-top:10px;--cc-left:128px}}</style>
+@media (max-height:519px) and (min-aspect-ratio:4/3){
+  concept-card{--cc-top:10px;--cc-left:auto;--cc-right:142px}
+  .film .hdr .hlabel{margin-right:110px}
+}
+</style>
 </head>
 <body>
+<!-- boot:start -->
+<style>
+  #boot {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 16px;
+    border: 0;
+    outline: none;
+    text-align: center;
+    overscroll-behavior: contain;
+    touch-action: pinch-zoom;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 14px/1.4 var(--face);
+    z-index: 2147483647;
+  }
+  #boot[open] {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 24px;
+  }
+  #boot::backdrop {
+    background: transparent;
+  }
+  #boot .signature {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-size: clamp(42px, 8vmin, 76px);
+  }
+  #boot svg {
+    display: block;
+    width: min(34vw, 16vh, 138px);
+    height: auto;
+    overflow: visible;
+  }
+  #boot .note {
+    font: 400 14px/1.4 var(--face);
+    letter-spacing: 0.015em;
+  }
+  #boot .note span {
+    opacity: 0.82;
+  }
+  #boot button {
+    margin: 4px 6px 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: inherit;
+    font: inherit;
+    padding: 10px;
+  }
+  #boot button:focus-visible {
+    outline: 2px solid currentColor;
+  }
+  #boot [hidden] {
+    display: none;
+  }
+  #boot.preview {
+    background: transparent;
+    pointer-events: none;
+    z-index: 10;
+    align-content: end;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  #boot.preview .signature {
+    display: none;
+  }
+  #boot.preview .note {
+    background: var(--paper);
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+  #boot.preview button {
+    pointer-events: auto;
+  }
+  #boot.preview ~ #cover:not(.done) {
+    pointer-events: auto;
+  }
+  #boot.preview ~ :is(x-dc, #dc-root) {
+    interactivity: inert;
+  }
+  #boot:not([open]) {
+    display: none;
+  }
+  #boot{--paper:#efebe4;--ink:#1f1d1b;--face:Onest,Arial,sans-serif}
+#boot .signature{font-weight:600;letter-spacing:-.055em}
+#boot svg{width:min(30vw,17vh,150px);animation:unfold 4s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes unfold{50%{transform:rotate(45deg) scale(.85)}100%{transform:rotate(90deg)}}
+  @media (prefers-reduced-motion: reduce) {
+    #boot * {
+      animation: none !important;
+    }
+  }
+</style>
+<dialog id="boot" aria-labelledby="boot-title">
+  <div class="signature">
+    <svg aria-hidden="true" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path transform="rotate(0 60 60)" fill="#6b1e2e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(45 60 60)" fill="#9a394e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(90 60 60)" fill="#6b1e2e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(135 60 60)" fill="#9a394e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(180 60 60)" fill="#6b1e2e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(225 60 60)" fill="#9a394e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(270 60 60)" fill="#6b1e2e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(315 60 60)" fill="#9a394e" d="M60 60Q26 10 60 1Q79 5 60 60"/><circle cx="60" cy="60" r="6" fill="#efebe4"/></svg>
+    <div id="boot-title">Флаувер</div>
+  </div>
+  <div class="note">
+    <span role="status">Загрузка…</span>
+    <div hidden>
+      <button type="button">Обновить</button><button type="button" hidden>Продолжить</button>
+    </div>
+  </div>
+</dialog>
+<script>
+  window.firstFrame = (() => {
+    const screen = document.getElementById("boot");
+    const message = screen.querySelector("[role=status]");
+    const actions = message.nextElementSibling;
+    const [retry, skip] = actions.children;
+    if (screen.showModal) screen.showModal();
+    else screen.setAttribute("open", "");
+    screen.oncancel = (e) => e.preventDefault();
+    // Сцены слушают жесты даже на window. До первого кадра не даём им сменить главу.
+    const events = ["wheel", "touchstart", "touchmove", "touchend", "keydown"];
+    const guard = (e) => {
+      if (e.target.closest?.("concept-card")) return;
+      e.stopImmediatePropagation();
+      if (e.type === "wheel") e.preventDefault();
+    };
+    events.forEach((type) => addEventListener(type, guard, { capture: true, passive: false }));
+    retry.onclick = () => location.reload();
+    const slow = setTimeout(() => {
+      message.textContent = "Загрузка идёт дольше обычного";
+      actions.hidden = false;
+    }, 12000);
+    let closing = false;
+    function failed() {
+      if (closing) return;
+      clearTimeout(slow);
+      message.textContent = "Не удалось загрузить страницу целиком";
+      actions.hidden = false;
+    }
+    function ready() {
+      if (closing) return;
+      closing = true;
+      clearTimeout(slow);
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const close = () => {
+            events.forEach((type) => removeEventListener(type, guard, true));
+            screen.close?.();
+            screen.remove();
+            document.querySelector("[data-keys], #scroller")?.focus({ preventScroll: true });
+          };
+          if (!screen.animate || matchMedia("(prefers-reduced-motion: reduce)").matches)
+            return close();
+          screen.animate([{ opacity: 1 }, { opacity: 0 }], 280).onfinish = close;
+        }),
+      );
+    }
+    async function decode(img) {
+      if (!img.complete)
+        await new Promise((resolve) => {
+          img.addEventListener("load", resolve, { once: true });
+          img.addEventListener("error", resolve, { once: true });
+        });
+      if (img.naturalWidth) await img.decode?.().catch(() => {});
+      else img.style.visibility = "hidden";
+    }
+    // Обложка доступна до запуска 3D. Снимаем модальность, оставляя защиту от перелистывания.
+    async function preview(img) {
+      await decode(img);
+      if (closing || !img.naturalWidth) return;
+      screen.classList.add("preview");
+      if (screen.close) {
+        screen.close();
+        screen.show();
+      }
+      img.closest("#cover").removeAttribute("aria-hidden");
+      if (actions.hidden) message.textContent = "Загружаем анимацию…";
+    }
+    // «Продолжить» запускает тот же сценарий, даже если сеть зависла во время decode().
+    async function image(img, prepare) {
+      if (closing) return;
+      skip.hidden = false;
+      const requested = new Promise((resolve) => {
+        skip.onclick = () => resolve(true);
+      });
+      const manual = await Promise.race([decode(img), requested]);
+      if (closing || (!img.isConnected && img.parentNode)) return;
+      if (!manual && !img.naturalWidth) {
+        failed();
+        await requested;
+      }
+      if (prepare) {
+        clearTimeout(slow);
+        await Promise.race([prepare({ message, actions, retry, skip }), requested]);
+      }
+      ready();
+    }
+    return { image, preview, ready, failed };
+  })();
+</script>
+<!-- boot:end -->
 <div id="cover" aria-hidden="true"><picture><source media="(min-aspect-ratio: 19/20)" srcset="img/first-wide.webp"><img src="img/first-tall.webp" alt="" fetchpriority="high"></picture><b>Флаувер</b></div>
+<script>firstFrame.preview(document.querySelector('#cover img'));</script>
 <x-dc><template>
 <helmet>
 <style>
@@ -444,10 +659,12 @@ class Component extends DCLogic {
       if (!this.canvas || !window.FlauverScroll) { if (tries++ < 160) this.bootT = setTimeout(boot, 50); return; }
       const eng = window.FlauverScroll.create(this.canvas, {
         shots: this.SHOTS, images: this.IMGS, follow: 16, portrait: (w, h) => this.portrait(w, h),
+        fallback: document.querySelector('#cover img'),
+        onError: firstFrame.failed,
         onReady: () => { this.showScene(); this.arrivedAt = performance.now(); this.restAt = performance.now(); },
         onFrame: (y) => this.frame(y)
       });
-      if (!eng || !eng.ok) { this.showScene(); return; }
+      if (!eng || !eng.ok) { firstFrame.failed(); return; }
       this.eng = eng;
       this.y = this.rest(0); eng.setScroll(this.y); eng.jump();
     };
@@ -512,10 +729,9 @@ class Component extends DCLogic {
     window.addEventListener('pointermove', this.onMove, { passive: true });
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('deviceorientation', this.onTilt);
-    this.safety = setTimeout(() => this.showScene(), 9000);
   }
   componentWillUnmount() {
-    clearTimeout(this.bootT); clearTimeout(this.safety);
+    clearTimeout(this.bootT);
     window.removeEventListener('wheel', this.onWheel);
     window.removeEventListener('touchstart', this.onTouchStart);
     window.removeEventListener('touchmove', this.onTouchMove);
@@ -527,7 +743,7 @@ class Component extends DCLogic {
     if (this.eng) this.eng.dispose();
   }
   // Сцена готова: статичная обложка первого кадра гаснет.
-  showScene() { if (this.state.ready) return; this.setState({ ready: true }); setTimeout(() => this.setState({ thumbs: true }), 3000); const c = document.getElementById('cover'); if (c) c.classList.add('done'); }
+  showScene() { if (this.state.ready) return; this.setState({ ready: true }); setTimeout(() => this.setState({ thumbs: true }), 3000); const c = document.getElementById('cover'); if (c) c.classList.add('done'); firstFrame.ready(); }
   isPort() { return this.portrait(window.innerWidth, window.innerHeight); }
   seq() { const a = []; for (let i = 0; i < this.SHOTS.length; i++) a.push(i); return a; }
   nb(i, d) { const q = this.seq(); let k = q.indexOf(i); if (k < 0) { k = 0; while (k < q.length && q[k] < i) k++; k--; } const n = k + d; return n >= 0 && n < q.length ? q[n] : -1; }
@@ -644,8 +860,13 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="js/flauver-scroll.js" defer></script>
-<script src="js/runtime.js" defer></script>
-<script src="concept-card.js?v=d0dbf4ab" defer data-category="флористическая мастерская" data-tone="light" data-position="tl" data-contact=".hcta,.hbtn"></script>
+<script src="js/flauver-scroll.js" defer onerror="firstFrame.failed()"></script>
+<script src="js/runtime.js" defer onerror="firstFrame.failed()"></script>
+<noscript><aside style="position:fixed;inset:auto 0 0;z-index:2147483647;max-height:90vh;overflow:auto;background:white;color:black;padding:18px;font:15px/1.5 system-ui">Демонстрационный сайт. Заказы и оплата недоступны.<br><strong>Владелец сайта — ООО «Интеллектуальные системы»</strong>
+<p>601657, Владимирская область, Александровский муниципальный округ, тер. СНТ Коттеджный поселок Наумово, д. 109</p>
+<p>Для обращений и заявлений правообладателей<br><a href="mailto:delta.msk@list.ru">delta.msk@list.ru</a></p><nav><a href="./pokaz-privacy.html#policy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a><br>
+<a href="./pokaz-privacy.html#cookies" target="_blank" rel="noopener noreferrer">Cookie</a><br>
+<a href="./pokaz-privacy.html#legal" target="_blank" rel="noopener noreferrer">Сведения об организации</a><br></nav></aside></noscript>
+<script src="concept-card.js?v=47b2d3ba" defer data-category="флористическая мастерская" data-tone="light" data-position="tl" data-contact=".hcta,.hbtn"></script>
 </body>
 </html>

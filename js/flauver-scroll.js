@@ -115,8 +115,9 @@
     function upload(i, im) { tex[i] = mk(im); dep[i] = mk(depthCanvas(im)); asp[i] = im.width / im.height; }
     function finish(i, im) {
       if (im) { if (now_[i]) upload(i, im); else held[i] = im; }
+      if (!im && i === first) { active--; if (opts.onError) opts.onError(); return; }
       done[i] = true; active--; loaded++;
-      if (!ready && done[first]) { ready = true; setTimeout(function () { bgOpen = true; pump(); }, 2500); if (opts.onProgress) opts.onProgress(1); if (opts.onReady) opts.onReady(); }
+      if (!ready && done[first]) { ready = true; setTimeout(function () { bgOpen = true; pump(); }, 2500); if (opts.onProgress) opts.onProgress(1); }
       pump();
     }
     function start(i) {
@@ -127,7 +128,17 @@
         var up = function () { finish(i, im); };
         if (im.decode) im.decode().then(up, up); else up();
       };
-      im.onerror = function () { finish(i, null); };
+      im.onerror = function () {
+        // При потере основной текстуры остаётся локальная обложка того же кадра.
+        var poster = opts.fallback;
+        if (i !== first || !poster) return finish(i, null);
+        function usePoster() { finish(i, poster.naturalWidth ? poster : null); }
+        if (poster.complete) usePoster();
+        else {
+          poster.addEventListener('load', usePoster, { once: true });
+          poster.addEventListener('error', usePoster, { once: true });
+        }
+      };
       im.src = imgs[i];
     }
     // Срочные кадры (текущий и ближайшие) — сразу; остальные — по одному с паузой, начиная через 2,5 с после готовности первого кадра:
@@ -149,6 +160,7 @@
     need(first, true);
     (function () { var p = isPortrait(); shots.forEach(function (s) { need(shotImg(s, p), false); }); })();
 
+    var shown = false;
     var S = { y: 0, ty: 0, vel: 0, px: 0, py: 0, tpx: 0, tpy: 0, fade: 0 };
     var T = 0.5; // transition length in viewport heights
     function state(y, portrait) {
@@ -226,6 +238,10 @@
         gl.uniform1f(progP.u.uSize, 2.2 * dpr); gl.uniform2f(progP.u.uRes, W, H);
         gl.drawArrays(gl.POINTS, 0, small ? 160 : 280);
         gl.disable(gl.BLEND);
+      }
+      if (!shown && ready && tex[st.a.img] !== black) {
+        shown = true;
+        if (opts.onReady) opts.onReady();
       }
       raf = requestAnimationFrame(frame);
     }

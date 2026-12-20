@@ -9,6 +9,7 @@
     contactUrl: "",
     projects: "https://yansite.github.io/pokaz/#projects",
     label: "Концепт",
+    info: "Инфо",
     over: "Концепт · Есть что показать",
     title: "Так онлайн может выглядеть ваша {категория}.",
     text: "Это не сайт реального бизнеса. Мы сделали его, чтобы показать, как проявить то, что у бизнеса уже есть. Название, цены, условия и адрес придуманы.",
@@ -26,7 +27,7 @@
   const talkHref = T.contactUrl
     ? `${T.contactUrl}${sep}from=pokaz&case=${encodeURIComponent(id)}`
     : "";
-  const blank = ' target="_blank" rel="noopener"';
+  const blank = ' target="_blank" rel="noopener noreferrer"';
   const dark = d.tone === "dark";
   const pos = d.position || "bl";
   const side = (n, on) =>
@@ -42,7 +43,8 @@
   root.innerHTML = `<style>
 :host{all:initial;font-family:inherit;--bg:${dark ? "#171412" : "#faf7f2"};--ink:${dark ? "#f4f0ea" : "#1d1a17"};--soft:${dark ? "#b9b1a7" : "#5d564e"};--line:${dark ? "rgba(244,240,234,.28)" : "rgba(29,26,23,.24)"}}
 *{box-sizing:border-box;font-family:var(--cc-font,inherit)}
-.tag{position:fixed;z-index:2147483000;${at}min-width:44px;min-height:44px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tag{position:fixed;z-index:2147483000;${at}min-width:44px;min-height:44px;padding:0;border:0;background:none;display:var(--cc-display,flex);align-items:center;justify-content:center;cursor:pointer;white-space:nowrap}
+.tag small{font:inherit;display:var(--cc-info,inline)}
 .tag span{font-size:11px;line-height:1;padding:6px 9px;border-radius:2px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .veil{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .3s}
 .veil[hidden]{display:none}
@@ -60,16 +62,29 @@ a.b1{background:var(--ink);color:var(--bg)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (min-width:760px){.veil{align-items:stretch;justify-content:flex-end}.card{width:420px;max-height:none;padding:56px 36px 36px;justify-content:center;transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){.veil,.card{transition:none}}
+.card{overscroll-behavior:contain}
+.legal{border-top:1px solid var(--line);padding-top:16px;margin-top:6px;display:grid;gap:8px;font:400 13px/1.45 system-ui,sans-serif;color:var(--soft);overflow-wrap:anywhere}
+.legal strong{color:var(--ink);font-weight:600}
+.legal nav{display:flex;flex-wrap:wrap;gap:0 16px}
+.legal a{display:inline-block;min-height:0;padding:4px 0;border:none;text-align:left;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.legal a:hover{text-decoration-thickness:2px}
+@media(min-width:760px){.veil .card{justify-content:safe center}}
 </style>
-<button class="tag" type="button" aria-haspopup="dialog"><span>${T.label}</span></button>
+<button class="tag" type="button" aria-haspopup="dialog" aria-label="${T.label} · ${T.info}"><span>${T.label}<small> · ${T.info}</small></span></button>
 <div class="veil" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="t" tabindex="-1">
 <button class="x" type="button" aria-label="${T.close}">×</button>
 <p class="over">${T.over}</p><p class="why" hidden></p>
 <h2 id="t">${T.title.replace("{категория}", d.category || "")}</h2>
 <p class="text">${d.text || T.text}</p>
+<p class="text">Заказы и оплата на этом сайте недоступны.</p>
 <p class="reply">${T.reply}</p>
 ${talkHref ? `<a class="b1" href="${talkHref}"${blank}>${T.talk}</a>` : ""}
 <a href="${T.projects}"${blank}>${T.more}</a>
+<footer class="legal"><strong>Владелец сайта — ООО «Интеллектуальные системы»</strong>
+<p>601657, Владимирская область, Александровский муниципальный округ, тер. СНТ Коттеджный поселок Наумово, д. 109</p>
+<p>Для обращений и заявлений правообладателей<br><a href="mailto:delta.msk@list.ru">delta.msk@list.ru</a></p><nav aria-label="Документы"><a href="./pokaz-privacy.html#policy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
+<a href="./pokaz-privacy.html#cookies" target="_blank" rel="noopener noreferrer">Cookie</a>
+<a href="./pokaz-privacy.html#legal" target="_blank" rel="noopener noreferrer">Сведения об организации</a></nav></footer>
 </div></div>`;
   const $ = (q) => root.querySelector(q);
   const tag = $(".tag"),
@@ -83,22 +98,26 @@ ${talkHref ? `<a class="b1" href="${talkHref}"${blank}>${T.talk}</a>` : ""}
     clearTimeout(hideT);
     why.textContent = line || "";
     why.hidden = !line;
-    back = document.activeElement;
+    back = root.activeElement || document.activeElement;
     veil.hidden = false;
+    card.scrollTop = 0;
     void veil.offsetWidth;
     veil.classList.add("on");
     card.focus({ preventScroll: true });
   };
   const close = () => {
     if (veil.hidden) return;
+    clearTimeout(finT);
     veil.classList.remove("on");
     hideT = setTimeout(() => (veil.hidden = true), 350);
     if (back && back.focus) back.focus({ preventScroll: true });
   };
 
   tag.onclick = () => open();
-  $(".x").onclick = close;
-  veil.onclick = (e) => e.target === veil && close();
+  veil.addEventListener("click", (e) => {
+    // Ссылки открываются штатно, а при возврате на сайт карточка уже закрыта.
+    if (e.target === veil || e.target.closest("button, a[href]")) close();
+  });
   // Свайп вниз закрывает шторку (когда она не прокручена).
   let y0 = null;
   card.addEventListener("touchstart", (e) => (y0 = card.scrollTop ? null : e.touches[0].clientY), {
@@ -204,4 +223,118 @@ ${talkHref ? `<a class="b1" href="${talkHref}"${blank}>${T.talk}</a>` : ""}
   );
 
   (document.body || document.documentElement).appendChild(host);
+
+  // Проверяем только строку метки. Даже прозрачные края кнопки не должны
+  // перехватывать касания на ссылках соседней сцены.
+  const controls = 'a,button,input,select,textarea,[role="button"],[role="slider"]';
+  const nearby = new Set();
+  const range = document.createRange();
+  function place() {
+    const { offsetLeft: x, offsetTop: y, offsetWidth: w, offsetHeight: h } = tag;
+    if (!w) return;
+    // При прокрутке за непрозрачной шапкой учитываем только саму шапку.
+    const header = document.querySelector("[data-cc-row]");
+    const blocks = [];
+    function avoid(rect) {
+      if (rect.width && rect.height && rect.top < y + h + 3 && rect.bottom > y - 3)
+        blocks.push(rect);
+    }
+    for (const el of nearby) {
+      if (
+        !el.isConnected ||
+        (header && !header.contains(el)) ||
+        (el.checkVisibility &&
+          !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
+      )
+        continue;
+      if (el.matches(controls)) avoid(el.getBoundingClientRect());
+      else
+        for (const child of el.childNodes) {
+          if (child.nodeType !== Node.TEXT_NODE || !child.data.trim()) continue;
+          range.selectNodeContents(child);
+          for (const rect of range.getClientRects()) avoid(rect);
+        }
+    }
+    // Если исходное место занято, ищем ближайший свободный промежуток
+    // в той же строке. Когда строка заполнена целиком, уступаем её контенту.
+    const options = [
+      x,
+      8,
+      innerWidth - 8 - w,
+      ...blocks.flatMap((r) => [Math.floor(r.left - w - 6), Math.ceil(r.right + 6)]),
+    ];
+    const left = options
+      .sort((a, b) => Math.abs(a - x) - Math.abs(b - x))
+      .find(
+        (l) =>
+          l >= 4 &&
+          l + w <= innerWidth - 4 &&
+          blocks.every((r) => l + w + 3 <= r.left || l >= r.right + 3),
+      );
+    tag.style.visibility = left === undefined ? "hidden" : "";
+    tag.style.transform = left === undefined || left === x ? "" : `translateX(${left - x}px)`;
+  }
+  let frame = 0;
+  function refresh() {
+    if (!frame)
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        place();
+      });
+  }
+  const motion = new MutationObserver(refresh);
+  let row;
+  function observe(el) {
+    if (
+      el.matches(controls) ||
+      [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.data.trim())
+    )
+      row.observe(el);
+  }
+  function watchRow() {
+    row?.disconnect();
+    nearby.clear();
+    motion.disconnect();
+    const { offsetTop: y, offsetHeight: h } = tag;
+    if (!h) return;
+    row = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (isIntersecting) nearby.add(target);
+          else nearby.delete(target);
+        }
+        // Сцены меняют видимость и положение через стили своих контейнеров.
+        motion.disconnect();
+        const tracked = new Set();
+        for (const el of nearby)
+          for (let p = el; p && !tracked.has(p); p = p.parentElement) {
+            tracked.add(p);
+            motion.observe(p, {
+              attributeFilter: ["class", "style", "hidden", "data-cc-row"],
+              childList: nearby.has(p),
+            });
+          }
+        place();
+      },
+      { rootMargin: `${8 - y}px 0px ${y + h + 8 - innerHeight}px 0px` },
+    );
+    document.body.querySelectorAll("*").forEach(observe);
+  }
+  new ResizeObserver(watchRow).observe(tag);
+  new MutationObserver(watchRow).observe(document.documentElement, { attributeFilter: ["class"] });
+  new MutationObserver((changes) => {
+    if (!row) return;
+    for (const change of changes)
+      for (const el of change.addedNodes) {
+        if (el.nodeType === Node.ELEMENT_NODE) {
+          observe(el);
+          el.querySelectorAll("*").forEach(observe);
+        } else if (el.nodeType === Node.TEXT_NODE && el.data.trim()) row.observe(change.target);
+      }
+  }).observe(document.body, { childList: true, subtree: true });
+  addEventListener("resize", watchRow);
+  document.fonts?.addEventListener("loadingdone", refresh);
+  document.addEventListener("transitionstart", refresh);
+  document.addEventListener("transitionend", refresh);
+  document.addEventListener("scroll", refresh, { capture: true, passive: true });
 })();
