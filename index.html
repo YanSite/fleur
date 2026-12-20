@@ -167,8 +167,18 @@ concept-card{--cc-font:'Onest',sans-serif;--cc-top:12px;--cc-left:116px}
   }
   #boot{--paper:#efebe4;--ink:#1f1d1b;--face:Onest,Arial,sans-serif}
 #boot .signature{font-weight:600;letter-spacing:-.055em}
-#boot svg{width:min(30vw,17vh,150px);animation:unfold 4s cubic-bezier(.65,0,.35,1) infinite}
-@keyframes unfold{50%{transform:rotate(45deg) scale(.85)}100%{transform:rotate(90deg)}}
+#boot svg{width:min(38vw,22vh,184px);animation:turnFlower 12s linear infinite}
+#boot .petal{transform-origin:60px 60px;animation:unfold 3s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes turnFlower{to{transform:rotate(360deg)}}
+@keyframes unfold{0%,100%{transform:rotate(-30deg) scale(.52);opacity:.62}50%{transform:rotate(6deg) scale(1);opacity:1}}
+#boot.preview .signature{display:grid}
+#boot.preview #boot-title,#boot .note:has(>div[hidden]){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+#boot.preview .note{position:absolute;max-width:calc(100% - 32px);box-sizing:border-box;border-radius:4px;padding:8px 14px;font-size:13px}
+#boot.preview .note button{min-height:44px;margin:0;text-underline-offset:3px}
+#boot.preview .signature{position:absolute;top:31%;left:50%;transform:translate(-50%,-50%)}
+#boot.preview svg{width:min(34vw,18vh,164px)}
+#boot.preview .note{bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(min-aspect-ratio:19/20){#boot.preview .signature{top:48%;left:24%}}
   @media (prefers-reduced-motion: reduce) {
     #boot * {
       animation: none !important;
@@ -177,7 +187,7 @@ concept-card{--cc-font:'Onest',sans-serif;--cc-top:12px;--cc-left:116px}
 </style>
 <dialog id="boot" aria-labelledby="boot-title">
   <div class="signature">
-    <svg aria-hidden="true" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path transform="rotate(0 60 60)" fill="#6b1e2e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(45 60 60)" fill="#9a394e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(90 60 60)" fill="#6b1e2e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(135 60 60)" fill="#9a394e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(180 60 60)" fill="#6b1e2e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(225 60 60)" fill="#9a394e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(270 60 60)" fill="#6b1e2e" d="M60 60Q26 10 60 1Q79 5 60 60"/><path transform="rotate(315 60 60)" fill="#9a394e" d="M60 60Q26 10 60 1Q79 5 60 60"/><circle cx="60" cy="60" r="6" fill="#efebe4"/></svg>
+    <svg aria-hidden="true" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(0 60 60)"><path class="petal" style="animation-delay:-0s" fill="#69172e" d="M60 55C52 42 39 15 50 5C57-1 67 5 67 15C67 26 58 34 60 55Z"/></g><g transform="rotate(30 60 60)"><path class="petal" style="animation-delay:-0.25s" fill="#a33c50" d="M60 55C52 42 39 15 50 5C57-1 67 5 67 15C67 26 58 34 60 55Z"/></g><g transform="rotate(60 60 60)"><path class="petal" style="animation-delay:-0.5s" fill="#69172e" d="M60 55C52 42 39 15 50 5C57-1 67 5 67 15C67 26 58 34 60 55Z"/></g><g transform="rotate(90 60 60)"><path class="petal" style="animation-delay:-0.75s" fill="#a33c50" d="M60 55C52 42 39 15 50 5C57-1 67 5 67 15C67 26 58 34 60 55Z"/></g><g transform="rotate(120 60 60)"><path class="petal" style="animation-delay:-1s" fill="#69172e" d="M60 55C52 42 39 15 50 5C57-1 67 5 67 15C67 26 58 34 60 55Z"/></g><g transform="rotate(150 60 60)"><path class="petal" style="animation-delay:-1.25s" fill="#a33c50" d="M60 55C52 42 39 15 50 5C57-1 67 5 67 15C67 26 58 34 60 55Z"/></g><g transform="rotate(180 60 60)"><path class="petal" style="animation-delay:-1.5s" fill="#69172e" d="M60 55C52 42 39 15 50 5C57-1 67 5 67 15C67 26 58 34 60 55Z"/></g><g transform="rotate(210 60 60)"><path class="petal" style="animation-delay:-1.75s" fill="#a33c50" d="M60 55C52 42 39 15 50 5C57-1 67 5 67 15C67 26 58 34 60 55Z"/></g><g transform="rotate(240 60 60)"><path class="petal" style="animation-delay:-2s" fill="#69172e" d="M60 55C52 42 39 15 50 5C57-1 67 5 67 15C67 26 58 34 60 55Z"/></g><g transform="rotate(270 60 60)"><path class="petal" style="animation-delay:-2.25s" fill="#a33c50" d="M60 55C52 42 39 15 50 5C57-1 67 5 67 15C67 26 58 34 60 55Z"/></g><g transform="rotate(300 60 60)"><path class="petal" style="animation-delay:-2.5s" fill="#69172e" d="M60 55C52 42 39 15 50 5C57-1 67 5 67 15C67 26 58 34 60 55Z"/></g><g transform="rotate(330 60 60)"><path class="petal" style="animation-delay:-2.75s" fill="#a33c50" d="M60 55C52 42 39 15 50 5C57-1 67 5 67 15C67 26 58 34 60 55Z"/></g><circle cx="60" cy="60" r="5" fill="#55152a"/></svg>
     <div id="boot-title">Флаувер</div>
   </div>
   <div class="note">
